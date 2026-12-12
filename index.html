@@ -333,7 +333,7 @@ function openBedActions(trigger,r){
  const panel=node('div',undefined,document.fullscreenElement||document.body);
  panel.id='hb-bed-actions';panel.className='hb-bed-menu';
  panel.setAttribute('role','group');panel.setAttribute('aria-label','Ações do leito '+bedLabel(r));
- for(const [label,action]of [['Editar',()=>editBed(r)],['Mover',()=>chooseMove(r)]]){
+ for(const [label,action]of [['Editar',()=>editBed(r)],['Mover',()=>chooseMove(r)],['Copiar informações',()=>copyPatient(r)]]){
   const b=node('button',label,panel);b.type='button';b.onclick=()=>{closeBedActions(true);action()};
  }
  hbActiveActions={panel,trigger};trigger.setAttribute('aria-expanded','true');
