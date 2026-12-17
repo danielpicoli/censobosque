@@ -126,6 +126,8 @@ body{margin:0;background:var(--hb-bg);color:#172b4d;font:16px/1.45 system-ui,Ari
  .hb-bed-menu{position:fixed;z-index:10000;display:grid;gap:4px;min-width:125px;background:#fff;border:1px solid var(--hb-line);border-radius:9px;padding:5px;box-shadow:0 5px 18px #0c32653b}
  .hb-bed-menu button{background:#fff;color:var(--hb-navy);border:1px solid transparent;text-align:left;padding:7px 10px;min-height:38px;font-weight:700}
  .hb-bed-menu button:is(:hover,:focus-visible){background:var(--hb-light);color:var(--hb-blue)}
+ .hb-bed-menu button.hb-delete-patient{color:#a51919}
+ .hb-bed-menu button.hb-delete-patient:is(:hover,:focus-visible){color:#8c1111;background:#fff1f1}
 }
 @media screen and (max-width:960px){
  #content.censo .hbsum,#content.censo .hbsum tbody{display:block}
@@ -343,14 +345,23 @@ function closeBedActions(restore=false){
  trigger.setAttribute('aria-expanded','false');panel.remove();
  if(restore&&trigger.isConnected)trigger.focus();
 }
+function apagarPacienteDoCenso(r){
+ if(!r.v[1]||!confirm('Apagar este paciente do censo? O leito ficará livre.'))return Promise.resolve(false);
+ return commit(state=>{
+  const row=findRow(state,'censo',r.id);
+  checkRow(row,r);
+  row.v=[row.v[0],...Array(cols.censo.length-1).fill('')];
+  row.token=crypto.randomUUID();
+ });
+}
 function openBedActions(trigger,r){
  if(hbActiveActions?.trigger===trigger){closeBedActions(true);return}
  closeBedActions();
  const panel=node('div',undefined,document.fullscreenElement||document.body);
  panel.id='hb-bed-actions';panel.className='hb-bed-menu';
  panel.setAttribute('role','group');panel.setAttribute('aria-label','Ações do leito '+bedLabel(r));
- for(const [label,action]of [['Editar',()=>editBed(r)],['Mover',()=>chooseMove(r)],['Copiar informações',()=>copyPatient(r)]]){
-  const b=node('button',label,panel);b.type='button';b.onclick=()=>{closeBedActions(true);action()};
+ for(const [label,action]of [['Editar',()=>editBed(r)],['Mover',()=>chooseMove(r)],['Copiar informações',()=>copyPatient(r)],['Apagar paciente',()=>apagarPacienteDoCenso(r)]]){
+  const b=node('button',label,panel);b.type='button';if(label==='Apagar paciente')b.className='hb-delete-patient';b.onclick=()=>{closeBedActions(true);action()};
  }
  hbActiveActions={panel,trigger};trigger.setAttribute('aria-expanded','true');
  const rct=trigger.getBoundingClientRect(),w=panel.offsetWidth,h=panel.offsetHeight;
