@@ -441,8 +441,8 @@ const TEST_MODE=false, LEGACY_ALLOWED=true;
 if(TEST_MODE&&config.projectId!=='censo-bosque-auditoria-teste')throw Error('Ambiente de teste incorreto');
 const app=initializeApp(config),auth=getAuth(app),db=getFirestore(app),ref=doc(db,TEST_MODE?'fullCenso':'censo',TEST_MODE?'staging':'teste');
 let isAdmin=false,legacy=false,actorName='',accessUnsub,loginGeneration=0,starting=false;
-const legacyUid='2lLPoYi62OM17o5y1ON9pghlsX83';
-const teamAlias='censobosque',teamEmail='censobosque@bosque.example',teamKey='hb-censo-equipe-nome-v2';
+const legacyUid='Z0h6Mk8r2QZnal5so60WtdRyz4s2';
+const teamAlias='censobosque',teamEmail='censopsabosque@gmail.com',teamKey='hb-censo-equipe-nome-v2';
 const validTeamName=n=>typeof n==='string'&&n.length>=2&&n.length<=100&&/^[\p{L}\p{M} .’'\-]+$/u.test(n)&&/\p{L}/u.test(n)&&n===n.trim();
 const teamName=()=>sessionStorage.getItem(teamKey)||'';
 function clearTeamName(){sessionStorage.removeItem(teamKey);document.querySelector('#teamName').value='';document.querySelector('#teamPassword').value='';}
@@ -568,7 +568,7 @@ document.querySelector('#loginForm').onsubmit=async e=>{
   const name=document.querySelector('#teamName').value.trim().replace(/ +/g,' ');
   const alias=document.querySelector('#teamUser').value.trim().toLowerCase();
   if(!validTeamName(name))throw Error('Informe seu nome (até 100 caracteres).');
-  if(alias!==teamAlias&&alias!=='censobosque@bosque.com')throw Error('Confira o usuário padrão da equipe.');
+  if(alias!==teamAlias&&alias!==teamEmail&&alias!=='censobosque@bosque.com')throw Error('Confira o usuário padrão da equipe.');
   sessionStorage.setItem(teamKey,name);
   await signInWithEmailAndPassword(auth,teamEmail,document.querySelector('#teamPassword').value);
   document.querySelector('#teamPassword').value='';
