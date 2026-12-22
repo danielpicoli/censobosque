@@ -595,7 +595,7 @@ document.querySelector('#refreshAccess').onclick=async()=>{try{await reload(auth
 document.querySelector('#requestAccessBtn').onclick=async()=>{try{let u=auth.currentUser,n=document.querySelector('#accessName').value.trim();if(!n)throw Error('Informe seu nome.');await setDoc(doc(db,'access',u.uid),{email:u.email,name:n,state:'pending',requestedAt:serverTimestamp()});protection(u);}catch(e){msg(e.code||e.message)}};
 document.querySelector('#pendingLogout').onclick=()=>signOut(auth);
 document.querySelector('#logout').onclick=()=>{stopIdle(true);clearTeamName();return signOut(auth)};
-const HB_IDLE_LIMIT=10*60*1000, HB_IDLE_KEY='hb-censo-ultimo-uso-v1';
+const HB_IDLE_LIMIT=60*60*1000, HB_IDLE_KEY='hb-censo-ultimo-uso-v1';
 let idleUid='',idleLast=0,idleTimer=null,idleClosing=false;
 function stopIdle(clear=false){
  clearTimeout(idleTimer);idleTimer=null;idleUid='';idleLast=0;
@@ -622,7 +622,7 @@ function checkIdle(){
  idleClosing=true;stopIdle();clearTeamName();
  // Hide and clear the locally shown census before waiting on Firebase sign-out.
  void protection(null);
- msg('Sessão encerrada após 10 minutos sem atividade. Entre novamente.');
+ msg('Sessão encerrada após 1 hora sem atividade. Entre novamente.');
  void signOut(auth).catch(()=>msg('Sessão bloqueada por inatividade. Atualize a página para entrar novamente.')).finally(()=>{idleClosing=false;});
  return false;
 }
